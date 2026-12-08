@@ -1,5 +1,45 @@
 # Changelog
 
+## [0.9.0] - Unreleased
+
+### ✨ Additions
+
+- Added **Update speed** to **Settings → Scans & Performance**. **Fastest** (the default) checks every settlement every 5 seconds with NODE.LITE open and every 30 seconds while playing. **Fast**, **Balanced** and **Light** check less often.
+- Added **Capital Settlement**, the settlement the network grows from. It's the player's chosen hub, or Logistics Station 2's master station. Any settlement can be chosen in **Plan network**, or with **Set as Capital Settlement** in a settlement's info box.
+- Added **Plan network** options, each with a **?** that explains it: **Re-plan every line**, **Move spare provisioners where needed**, and **Link Far Harbor To The Network** and **Link Nuka-World To The Network**.
+- Added **Current** and **Preview** buttons that show the network as it is now, or as it will be after the plan.
+- Added **Keep here**, which keeps a provisioner where they live when the plan would move them, like **Keep job**.
+- Added **Pin** to each provisioner's line in a settlement's info box. **Plan network**, **Clear lines** and **Check lines** leave pinned lines as they are.
+- Added a confirmation before changes are applied, listing everything that will change. If something changes in the game while a preview is open, **Apply** becomes **Re-plan**.
+
+### 🔄 Changes
+
+- **Auto-Build Supply Lines** is now the **Supply Lines Manager**, opened from the Network Map header. It has three tools:
+  - **Plan network** builds a new network, or improves the current one.
+  - **Clear lines** removes supply lines so a network can be planned from scratch. Logistics Station 2 lines, Nuka-World workshop lines and pinned lines stay.
+  - **Check lines** fixes lines that run but aren't linked, duplicate lines, lines that close a loop, and leftover lines the Pip-Boy still shows. It shows how many it found.
+- **Plan network** now lays out the network first, linking each settlement to its nearest neighbour outward from the Capital Settlement, and then finds someone to run each line. The network no longer stretches into long lines across the map.
+- A plan now takes at most two new provisioners from any one settlement. A line nobody can run is listed as **nobody free**, with the reason.
+- With Logistics Station 2 installed, NODE.LITE now watches its lines. When they change, it sends home provisioners whose lines duplicate another line or close a loop. Pinned lines stay.
+- Settlements now update as soon as something changes in them: building, settlers, power and supply lines. Loading a save is much faster.
+- Fallout 4 1.10.163 now runs NODE.LITE exactly like newer versions of the game. Every feature works the same on all supported versions.
+- Far Harbor and Nuka-World travel points now show on the Commonwealth map only once the region has been visited.
+- The zoom buttons moved to the bottom-right corner of the map.
+- The **Caravan Network** card's supply line warning is now a tint on the card with a tooltip, so it no longer pushes the card's content out of view on smaller screens.
+
+### 🗑️ Removals
+
+- Removed the **Totals refresh** and **Full settlement check** timing options. **Update speed** replaces them.
+
+### 🛠️ Fixes
+
+- Fixed large settlements not being fully read. There is no longer a cap on how many objects one settlement can have.
+- Fixed the game freezing on some load orders that contain a broken object left behind by a removed mod. NODE.LITE now skips it.
+- A background task that failed could run again every frame and freeze the game. It now pauses and is reported in the log.
+- Fixed Auto-Build being able to put every settler of one settlement on supply lines.
+- Fixed the Pip-Boy showing old supply lines NODE.LITE no longer listed. **Check lines** and **Clear lines** now remove them.
+- Fixed the buttons at the bottom of a settlement's box on the Network Map cutting their names short.
+
 ## [0.8.0] - 2026-11-24
 
 ### ✨ Additions

@@ -76,8 +76,14 @@ Do not run NODE and NODE.LITE together. Pick the dashboard that matches how you 
 
 - Open the **Network Map** to see every owned settlement on the Commonwealth, Far Harbor and Nuka-World maps, with population, status and supply lines. Travel points switch between maps once those locations are unlocked.
 - Assign, change and remove supply lines in the **Supply Line Manager**. Lines left behind when a provisioner dies or leaves are cleaned up automatically. Managing lines requires rank 1 of the **Local Leader** perk.
-- Use **Auto-Build Supply Lines** to preview planned lines on the map and then build them. The network grows from a hub, with one line from each settlement, and follows Logistics Station 2's settings when it is installed. It connects settlements that have no line, or **Optimize network** plans the whole network again. Companions, children and settlers kept off supply lines are left alone.
-- **IDEK's Logistics Station 2** compatibility: its lines are shown read-only on the map and left untouched, and **Ask ILS2 to rebuild** lets it rebuild its own lines.
+- The **Supply Lines Manager**, opened from the Network Map header, builds and keeps a clean supply network, with a preview and a confirmation before anything changes:
+  - **Plan network** lays out the network from the **Capital Settlement** (your chosen hub, Logistics Station 2's master station, or any settlement you choose), linking each settlement to its nearest neighbour, then finds someone to run each line. **Current** and **Preview** show the network as it is now and as it will be.
+  - **Re-plan every line** plans the whole network again; without it, only settlements with no line are connected. **Move spare provisioners where needed** sends unneeded provisioners to settlements that have nobody free. **Link Far Harbor To The Network** and **Link Nuka-World To The Network** choose whether those regions join or keep their own network.
+  - A plan takes at most two new provisioners from any one settlement. **Keep job** and **Keep here** keep chosen settlers where they are. Companions, children and settlers kept off supply lines are left alone, and lines nobody can run are listed with the reason.
+  - **Clear lines** takes provisioners off their lines so a network can be planned from scratch, keeping Logistics Station 2 lines, Nuka-World workshop lines and pinned lines.
+  - **Check lines** fixes lines that run but aren't linked, duplicate lines, lines that close a loop, and leftover lines the Pip-Boy still shows.
+  - **Pin** a line in a settlement's info box and the Supply Lines Manager leaves it as it is.
+- **IDEK's Logistics Station 2** compatibility: its lines are shown read-only on the map and left untouched, and **Ask ILS2 to rebuild** lets it rebuild its own lines. NODE.LITE watches its lines, and when they change, sends home provisioners whose lines have become duplicates or close a loop.
 
 ### Notifications, export and bug reports
 
@@ -96,7 +102,14 @@ Do not run NODE and NODE.LITE together. Pick the dashboard that matches how you 
 - Give generic settlers first names and surnames with the Settlers Renaming System. Unique named people are left alone, unnamed **Worker** settlers are included, and settlers named by other mods through quests keep their names. Each save keeps its own record of renamed settlers.
 - With Nobody's Leaders 3 installed (it requires Sim Settlements 2), the **Nobody's Leaders 3 compatibility** setting (on by default) leaves the names it gives settlers alone.
 - Follow background work with the **Status Indicator**, a compact pill at the top of the menu. It shows when scans are paused, when settlements are still being found, when settlements can't be updated, and when the dashboard is showing the save's last known data. Select it for details on settlement updates and caravan routes, a **Recent activity** list, and any wait on a settler change. Turn it on or off with the **Status Indicator** setting.
-- Changed settlements refresh right away on their own, and a **Full settlement check** runs every **120 seconds** by default (**Settings → Systems → Scans System → Advanced**). Settings still on the old 30-second default move to 120 once. On Fallout 4 1.10.163, settlements are read one at a time as a full check, and only **Settlement totals** and **Pause Scans** apply.
+- A settlement updates within a second of a change, and every settlement is also checked in full on a steady rhythm. **Update speed** under **Settings → Scans & Performance** sets how often:
+
+  | Update speed | NODE.LITE open | While playing |
+  | --- | --- | --- |
+  | **Fastest** (default) | every 5 s | every 30 s |
+  | Fast | every 15 s | every minute |
+  | Balanced | every 30 s | every 2 minutes |
+  | Light | every minute | every 5 minutes |
 - Reduce interface animation in Settings.
 - Optionally enable the Console page in Debug settings for status and troubleshooting.
 
@@ -178,7 +191,7 @@ NODE.LITE starts filling in settlement information after you load a save. Large 
 ## Support and troubleshooting
 
 - **NODE.LITE does not open:** Confirm that Fallout 4 was launched through F4SE and that PrismaUI F4 **2.1.1** is installed.
-- **Interface feels busy:** Enable **Reduce Animations**, or raise **Full settlement check** under **Settings → Systems → Scans System → Advanced** (on Fallout 4 1.10.163, raise **Settlement totals**).
+- **Interface feels busy:** Enable **Reduce Animations**, or choose a slower **Update speed** under **Settings → Scans & Performance**.
 - **Log location:** `Documents\My Games\Fallout4\F4SE\NODE.LITE.log`.
 
 Please report issues through the [NODE.LITE Nexus Mods page](https://www.nexusmods.com/fallout4/mods/108926).
