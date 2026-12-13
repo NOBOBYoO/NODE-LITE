@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.9.1] - 2026-12-13
+
+### ✨ Additions
+
+- Added tags to the map info box: **NODE.LITE Capital**, **Most Populated**, **Needs Food**, **Needs Water**, **Needs Power**, **Needs Defense**, **Needs Beds** and **Unhappy**. **Learn more about settlement tags** on the Network Map explains each one.
+- Added **Location** beside the settlement name in **Settlement Overview**. It shows the region the settlement is in, such as the Commonwealth or Far Harbor, with the **NODE.LITE Capital** tag for the Capital Settlement.
+- Added **Recent Events** to **Settlement Overview**, with the last three alerts for that settlement. **All alerts** opens the full list.
+- Added the game time and the local time, each with its date, to the top-left corner.
+- Added **Festive animations** to Settings. It turns NODE.LITE's holiday decorations and effects on or off, separately from **Reduce animations**.
+
+### 🔄 Changes
+
+- Added better detection and compatibility for settlements added by mods:
+  - Settlements from mods installed on an existing save are now found, the same way Workshop Framework finds them.
+  - Settlements whose author set no build limit are now listed.
+  - Interior settlements and settlements in a mod's own worldspace now appear on the Network Map and in the Supply Lines Manager.
+
+### 🛠️ Fixes
+
+- Fixed renamed Minutemen settlers getting a new name every time a settlement updated. A settler named once now keeps that name.
+
 ## [0.9.0] - 2026-12-09
 
 ### ✨ Additions
