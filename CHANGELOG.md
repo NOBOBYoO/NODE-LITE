@@ -1,5 +1,37 @@
 # Changelog
 
+## [0.10.0] - 2026-12-22
+
+### ✨ Additions
+
+- Added **Satellite** maps for the Commonwealth, Far Harbor and Nuka-World. NODE.LITE builds each map once in the background and shows the **Classic** map with a progress bar until it’s ready.
+- Added notifications for lost settlements, very low happiness, settler deaths and settlers moving in from another settlement.
+- Added a **Terminal screen** effect inspired by Fallout 4's terminals, with curved glass, a soft glow, darker edges and a slow refresh line. It can be turned off under **Settings → Interface**, where each effect also has its own switch.
+
+### 🔄 Changes
+
+- Rebuilt NODE.LITE’s entire interface in **RmlUi**, improving overall performance and responsiveness.
+- Improved the seasonal animations.
+- Settlement updates now start as soon as a save loads, instead of waiting for the first key press.
+- Redesigned **Alerts** as **Notifications**. The new panel tags every entry with its settlement, and opening it marks everything as read.
+- Redesigned the settlement tag guide on the map. Its tags now match the ones in the settlement info box.
+- Supply lines managed by Logistics Station 2 now show just an **ILS2** tag.
+- The buttons in the map's settlement info box are now all the same size.
+
+### 🗑️ Removals
+
+- NODE.LITE no longer uses **PrismaUI F4**. It can be uninstalled if no other mod needs it. NODE.LITE no longer appears in the PrismaUI dock.
+
+### 🛠️ Fixes
+
+- Fixed missing notifications for some attacks, including those added by the DLCs.
+- Fixed settlers being reported as unassigned while changing jobs.
+
+### 🌿 Quality of Life
+
+- Long names in the **Population** list are no longer cut off.
+- **Interface scale** can now be typed as a percentage, and a **Default** button resets it.
+
 ## [0.9.1] - 2026-12-13
 
 ### ✨ Additions
